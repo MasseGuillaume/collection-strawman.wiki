@@ -2,13 +2,13 @@ This page is intended for Scala users (and library maintainers) that are familia
 
 # Collection Users
 
-## What are the major changes?
+## Major Changes
 
 See the list at the top of the [2.13.0-M4 release notes](https://github.com/scala/scala/releases/tag/v2.13.0-M4).
 
-## What are the breaking changes?
+## Breaking changes
 
-The following list summarizes what gives compilation errors:
+The following list summarizes the changes that will give compilation errors:
 
 * ✔️ Method `to[C[_]]` has been removed (it might be reintroduced but deprecated, though)
 
@@ -84,13 +84,22 @@ The following list summarizes what gives compilation errors:
 
 * ❌ `zip` on `Map[K, V]` now returns an `Iterable`
 
+* ❌ `collection.convert.JavaConversions`. Use `collection.convert.JavaConverters` instead
+
+
+
+* ❌ `collection.mutable.MutableList`. Use an `ArrayDeque` instead, or a `List` and a `var`
+* ❌ `collection.immutable.Stack`. Use a `List` instead
+* ❌ `StackProxy`, `MapProxy`, `SetProxy`, `SeqProxy`, etc. No replacement
+* ❌ `SynchronizedMap`, `SynchronizedBuffer`, etc. Use `java.util.concurrent` instead ;
+
 Changes with ✔️ have an automatic migration rule. See https://github.com/scala/scala-collection-compat/ for more details on how to use it.
 
 Other notable changes are:
 
-  - `Iterable.partition` invokes `iterator` twice on non-strict collections and assumes it gets two iterators over the same elements. Strict subclasses override `partition` do perform only a single traversal
-  - `scala.Seq[+A]` is now `scala.collection.immutable.Seq[A]` (this also affects varargs methods).
-  - The new collections makes more use of overloading. You can find more information about the motivation
+  * `Iterable.partition` invokes `iterator` twice on non-strict collections and assumes it gets two iterators over the same elements. Strict subclasses override `partition` do perform only a single traversal
+  * `scala.Seq[+A]` is now `scala.collection.immutable.Seq[A]` (this also affects varargs methods).
+  * The new collections makes more use of overloading. You can find more information about the motivation
     behind this choice [here](http://scala-lang.org/blog/2017/05/30/tribulations-canbuildfrom.html). For instance, `Map.map` is overloaded:
 
     ```scala
@@ -113,11 +122,11 @@ Other notable changes are:
     // res10: scala.collection.immutable.Map[Int,String] = ChampHashMap(2 -> a)
     ```
 
-  - `View`s have been completely redesigned and we expect their usage to have a more predictable evaluation model.
+  * `View`s have been completely redesigned and we expect their usage to have a more predictable evaluation model.
     You can read more about the new design [here](http://scala-lang.org/blog/2017/11/28/view-based-collections.html).
-  - `mutable.ArraySeq` (which wraps an `Array[AnyRef]` in 2.12, meaning that primitives were boxed in the array) can now wrap boxed and unboxed arrays. `mutable.ArraySeq` in 2.13 is in fact equivalent to `WrappedArray` in 2.12, there are specialized subclasses for primitive arrays. Note that a `mutable.ArraySeq` can be used either way for primitive arrays (TODO: document how). `WrappedArray` is deprecated.
+  * `mutable.ArraySeq` (which wraps an `Array[AnyRef]` in 2.12, meaning that primitives were boxed in the array) can now wrap boxed and unboxed arrays. `mutable.ArraySeq` in 2.13 is in fact equivalent to `WrappedArray` in 2.12, there are specialized subclasses for primitive arrays. Note that a `mutable.ArraySeq` can be used either way for primitive arrays (TODO: document how). `WrappedArray` is deprecated.
 
-## Breaking changes with old syntax still supported
+## Deprecations
 
 The following list summarizes the changes that continue to work with a deprecation warning.
 
@@ -195,14 +204,6 @@ The following list summarizes the changes that continue to work with a deprecati
 - (xs :\ 1)(g)
 + xs.foldRight(1)(g)
 ```
-
-## Deprecated things in 2.12 that have been removed in 2.13
-
-- `collection.convert.JavaConversions`. Use `collection.convert.JavaConverters` instead ;
-- `collection.mutable.MutableList` (was not deprecated in 2.12 but was considered to be an implementation detail for implementing other collections). Use an `ArrayDeque` instead, or a `List` and a `var` ;
-- `collection.immutable.Stack`. Use a `List` instead ;
-- `StackProxy`, `MapProxy`, `SetProxy`, `SeqProxy`, etc. No replacement ;
-- `SynchronizedMap`, `SynchronizedBuffer`, etc. Use `java.util.concurrent` instead ;
 
 ## Are there new collection types?
 
