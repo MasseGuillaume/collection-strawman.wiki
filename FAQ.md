@@ -10,6 +10,8 @@ See the list at the top of the [2.13.0-M4 release notes](https://github.com/scal
 
 The following list summarizes the changes that will give compilation errors:
 
+Changes with ✔️ have an automatic migration rule. See https://github.com/scala/scala-collection-compat/ for more details on how to use it. Changes with ❌ requires manual migration work.
+
 * ✔️ Method `to[C[_]]` has been removed (it might be reintroduced but deprecated, though)
 
 ```diff
@@ -76,24 +78,33 @@ The following list summarizes the changes that will give compilation errors:
 ```
 
 * ❌ `SeqForwarder`, `MutableList`, `StreamView` no longer exist
+  *  `collection.mutable.MutableList`. Use an `ArrayDeque` instead, or a `List` and a `var`
+
+*  ❌ `zip` on `Map[K, V]` now returns an `Iterable`
 
 ```diff
 - map.zip(iterable)
 + map.zip(iterable).toMap
 ```
 
-* ❌ `zip` on `Map[K, V]` now returns an `Iterable`
+* ✔️ `Traversable` and `TraversableOnce` are replaced with `Iterable` and `IterableOnce`, respectively
 
-* ❌ `collection.convert.JavaConversions`. Use `collection.convert.JavaConverters` instead
+```diff
+- def f(xs: Traversable[Int]): Unit
++ def f(xs: Iterable[Int]): Unit
+```
 
+* ✔️ `Stream` is replaced with `LazyList`
 
+```diff
+- Stream.from(1)
++ LazyList.from(1)
+```
 
-* ❌ `collection.mutable.MutableList`. Use an `ArrayDeque` instead, or a `List` and a `var`
-* ❌ `collection.immutable.Stack`. Use a `List` instead
-* ❌ `StackProxy`, `MapProxy`, `SetProxy`, `SeqProxy`, etc. No replacement
-* ❌ `SynchronizedMap`, `SynchronizedBuffer`, etc. Use `java.util.concurrent` instead ;
-
-Changes with ✔️ have an automatic migration rule. See https://github.com/scala/scala-collection-compat/ for more details on how to use it.
+*  `collection.convert.JavaConversions`. Use `collection.convert.JavaConverters` instead
+*  `collection.immutable.Stack`. Use a `List` instead
+*  `StackProxy`, `MapProxy`, `SetProxy`, `SeqProxy`, etc. No replacement
+*  `SynchronizedMap`, `SynchronizedBuffer`, etc. Use `java.util.concurrent` instead ;
 
 Other notable changes are:
 
@@ -130,25 +141,23 @@ Other notable changes are:
 
 The following list summarizes the changes that continue to work with a deprecation warning.
 
+✔️ | ❌
+
 * ❌ `SortedSet`: the `to`, `until` and `from` methods are now called `rangeTo`, `rangeUntil` and `rangeFrom`, respectively
+
+```diff
+- xs.to(42)
++ xs.rangeto(42)
+```
 
 ```diff
 - xs.until(42)
 + xs.rangeUntil(42)
 ```
 
-* ❌ `Traversable` and `TraversableOnce` are replaced with `Iterable` and `IterableOnce`, respectively
-
 ```diff
-- def f(xs: Traversable[Int]): Unit
-+ def f(xs: Iterable[Int]): Unit
-```
-
-* ❌ `Stream` is replaced with `LazyList`
-
-```diff
-- Stream.from(1)
-+ LazyList.from(1)
+- xs.from(42)
++ xs.rangeFrom(42)
 ```
 
 * ❌ `Seq#union` is replaced with `concat`
@@ -158,7 +167,7 @@ The following list summarizes the changes that continue to work with a deprecati
 + xs.concat(ys)
 ```
 
-* ✔️ `Stream#append` is replaced with `lazyAppendAll`
+* ❌ `Stream#append` is replaced with `lazyAppendAll`
 
 ```diff
 - xs.append(ys)
@@ -220,7 +229,7 @@ The following collections are provided:
 - `MultiDict` (both mutable and immutable)
 - `SortedMultiDict` (both mutable and immutable)
 
-## Are there new operations on collections?
+## New Operations
 
 The following new partitioning operations are available:
 
@@ -267,7 +276,7 @@ The following operations are provided:
     - `zipByKey` / `join` / `zipByKeyWith`
     - `mergeByKey` / `fullOuterJoin` / `mergeByKeyWith` / `leftOuterJoin` / `rightOuterJoin`
 
-## Are there new implementations of existing collection types (changes in performance characteristics)?
+## New Implementations and Performance Characteristics
 
 The default `Set` and `Map` are backed by a `ChampHashSet` and a `ChampHashMap`, respectively. The performance characteristics are the same but the
 operation implementations are faster. These data structures also have a lower memory footprint.
@@ -403,13 +412,13 @@ You want to add overloads to specialize a transformation operations such that th
 The following table lists transformation operations that might return a too wide type. You might want to overload
 these operations to return a more specific type.
 
- Collection    | Operations
----------------|--------------
-`Iterable`     | `map`, `flatMap`, `collect`, `scanLeft`, `scanRight`, `groupMap`, `concat`, `zip`, `zipWithIndex`, `zipAll`, `unzip`
-`Seq`          | `prepended`, `appended`, `prependedAll`, `appendedAll`, `padTo`, `patch`
-`immutable.Seq`| `updated`
-`SortedSet`    | `map`, `flatMap`, `collect`, `zip`
-`Map`          | `map`, `flatMap`, `collect`, `concat`
-`immutable.Map`| `updated`, `transform`
-`SortedMap`    | `map`, `flatMap`, `collect`, `concat`
+ Collection           | Operations
+--------------------- | --------------
+`Iterable`            | `map`, `flatMap`, `collect`, `scanLeft`, `scanRight`, `groupMap`, `concat`, `zip`, `zipWithIndex`, `zipAll`, `unzip`
+`Seq`                 | `prepended`, `appended`, `prependedAll`, `appendedAll`, `padTo`, `patch`
+`immutable.Seq`       | `updated`
+`SortedSet`           | `map`, `flatMap`, `collect`, `zip`
+`Map`                 | `map`, `flatMap`, `collect`, `concat`
+`immutable.Map`       | `updated`, `transform`
+`SortedMap`           | `map`, `flatMap`, `collect`, `concat`
 `immutable.SortedMap` | `updated`
