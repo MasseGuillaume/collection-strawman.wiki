@@ -26,6 +26,11 @@ Changes with ✔️ have an automatic migration rule. See https://github.com/sca
 + Set(1) + 2 + 3
 ```
 
+```diff
+- Map(1 -> 2) + (2 -> 3, 3 -> 4)
++ Map(1 -> 2) + (2 -> 3) + (3 -> 4)
+```
+
 * ❌ `mutable.Set/Map` no longer have a `+` operation
 
 ```diff
