@@ -33,7 +33,7 @@ Changes with ✔️ have an automatic migration rule. See https://github.com/sca
 + mutable.Set(1).clone() += 2
 ```
 
-* ❌ `mutable.Set/Map` no longer have an `updated` method
+* ❌ `mutable.Map` no longer have an `updated` method
 
 ```diff
 - mutable.Map(1 -> 2).updated(1, 3)
@@ -92,13 +92,6 @@ Changes with ✔️ have an automatic migration rule. See https://github.com/sca
 ```diff
 - def f(xs: Traversable[Int]): Unit
 + def f(xs: Iterable[Int]): Unit
-```
-
-* ✔️ `Stream` is replaced with `LazyList`
-
-```diff
-- Stream.from(1)
-+ LazyList.from(1)
 ```
 
 *  `collection.convert.JavaConversions`. Use `collection.convert.JavaConverters` instead
@@ -172,6 +165,13 @@ The following list summarizes the changes that continue to work with a deprecati
 ```diff
 - xs.append(ys)
 + xs.lazyAppendAll(ys)
+```
+
+* ✔️ `Stream` is replaced with `LazyList`
+
+```diff
+- Stream.from(1)
++ LazyList.from(1)
 ```
 
 * ✔️ `IterableOnce#toIterator` is replaced with `IterableOnce#iterator`
