@@ -56,6 +56,10 @@ Changes with ✔️ have an automatic migration rule. See https://github.com/sca
 + kvs.mapValues(f).toMap
 ```
 
+Gui: 
+  exceptions: GenMap, SortedMap, IntMap, LongMap, TreeMap, AnyRefMap, AbstractSortedMap
+  mapValuesNow
+
 * ❌ `Iterable` no longer has a `sameElements` operation
 
 ```diff
@@ -94,10 +98,22 @@ Changes with ✔️ have an automatic migration rule. See https://github.com/sca
 + def f(xs: Iterable[Int]): Unit
 ```
 
+* ❌ `collection.immutable.Stack`. Use a `List` instead
+
+```diff
+- xs.push(x)
++ x :: xs
+```
+
+```diff
+- xs.pop
++ xs.tail
+```
+
 *  `collection.convert.JavaConversions`. Use `collection.convert.JavaConverters` instead
-*  `collection.immutable.Stack`. Use a `List` instead
+
 *  `StackProxy`, `MapProxy`, `SetProxy`, `SeqProxy`, etc. No replacement
-*  `SynchronizedMap`, `SynchronizedBuffer`, etc. Use `java.util.concurrent` instead ;
+*  `SynchronizedMap`, `SynchronizedBuffer`, etc. Use `java.util.concurrent` instead
 
 Other notable changes are:
 
