@@ -110,15 +110,23 @@ Gui:
 + xs.tail
 ```
 
-*  `collection.convert.JavaConversions`. Use `collection.convert.JavaConverters` instead
+* ❌ `collection.convert.JavaConversions`. Use `collection.convert.JavaConverters` instead
 
-*  `StackProxy`, `MapProxy`, `SetProxy`, `SeqProxy`, etc. No replacement
-*  `SynchronizedMap`, `SynchronizedBuffer`, etc. Use `java.util.concurrent` instead
+TODO diff
+
+* ❌ `StackProxy`, `MapProxy`, `SetProxy`, `SeqProxy`, etc. No replacement
+
+* ❌ `SynchronizedMap`, `SynchronizedBuffer`, etc. Use `java.util.concurrent` instead
+
+TODO diff
 
 Other notable changes are:
 
   * `Iterable.partition` invokes `iterator` twice on non-strict collections and assumes it gets two iterators over the same elements. Strict subclasses override `partition` do perform only a single traversal
   * `scala.Seq[+A]` is now `scala.collection.immutable.Seq[A]` (this also affects varargs methods).
+
+    TODO more on this
+
   * The new collections makes more use of overloading. You can find more information about the motivation
     behind this choice [here](http://scala-lang.org/blog/2017/05/30/tribulations-canbuildfrom.html). For instance, `Map.map` is overloaded:
 
@@ -149,8 +157,6 @@ Other notable changes are:
 ## Deprecations
 
 The following list summarizes the changes that continue to work with a deprecation warning.
-
-✔️ | ❌
 
 * ❌ `SortedSet`: the `to`, `until` and `from` methods are now called `rangeTo`, `rangeUntil` and `rangeFrom`, respectively
 
@@ -230,7 +236,7 @@ The following list summarizes the changes that continue to work with a deprecati
 + xs.foldRight(1)(g)
 ```
 
-## Are there new collection types?
+## New Collection Types
 
 `scala.collection.immutable.ArraySeq` is an immutable sequence backed by an array. It is used to pass varargs parameters.
 
